@@ -25,10 +25,10 @@ export const BUSINESS = {
     'https://www.google.com/search?q=Lahore+Tank+Cleaner+%2B92+337+4666783',
   writeReviewUrl:
     'https://www.google.com/search?q=Lahore+Tank+Cleaner+%2B92+337+4666783+reviews',
-  heroDesktopImg: '/src/assets/images/hero_rooftop_desktop_b_1798718527517.jpg',
-  heroMobileImg: '/src/assets/images/hero_rooftop_mobile_b_1798718529038.jpg',
-  /** AI-generated hero flag — replace with a sharp real owner photo (>=1600px) when available */
-  heroIsAiGenerated: true,
+  heroDesktopImg: '/assets/aistudio/image_59f2204c.png',
+  heroMobileImg: '/assets/aistudio/image_59f2204c.png',
+  logoUrl: '/assets/aistudio/9b0236bd-658a-40d7-be7e-bf907ca042cc_fd805321.png',
+  heroIsAiGenerated: false,
 } as const;
 
 export interface ServiceDef {
@@ -203,16 +203,24 @@ export interface SiteCopy {
   header: {
     callNow: string;
     callShort: string;
+    nav: { label: string; href: string }[];
   };
   hero: {
+    badge: string;
     eyebrow: string;
+    h1LinePrimary: string;
+    h1LineAccent: string;
     h1Lines: string[];
+    subheading: string;
     sub: string;
+    primaryCta: string;
+    secondaryCta: string;
     whatsappBtn: string;
     callBtn: string;
     stepsLine: string;
     ratingChip: string;
     mobileJump: string;
+    highlights: { id: 'water' | 'hygienic' | 'ontime' | 'support'; top: string; bottom: string }[];
     tiles: { id: RequestGroupId; label: string; hint: string }[];
   };
   quickRequest: {
@@ -354,16 +362,35 @@ export const COPY: Record<Locale, SiteCopy> = {
     header: {
       callNow: 'Call Now',
       callShort: 'Call',
+      nav: [
+        { label: 'Home', href: '#top' },
+        { label: 'About Us', href: '#from-tank-to-tap' },
+        { label: 'Our Services', href: '#quick-request' },
+        { label: 'Why Us', href: '#proof' },
+        { label: 'Contact', href: '#contact' },
+      ],
     },
     hero: {
+      badge: 'Safe • Hygienic • Professional',
       eyebrow: 'Lahore · Open 24 hours',
-      h1Lines: ['Water tank cleaning', 'and plumber in Lahore'],
-      sub: 'Plastic, cement and underground tanks, plus taps, showers, geysers and more. Book on WhatsApp.',
+      h1LinePrimary: 'Lahore Tank',
+      h1LineAccent: 'Cleaner',
+      h1Lines: ['Lahore Tank', 'Cleaner'],
+      subheading: 'Clean Water. Healthy Life.',
+      sub: 'Professional water tank cleaning services in Lahore for your home, office and business.',
+      primaryCta: 'Book Now',
+      secondaryCta: 'Our Services',
       whatsappBtn: 'WhatsApp us',
       callBtn: 'Call +92 337 4666783',
       stepsLine: '1 Choose the service · 2 Send details on WhatsApp · 3 We get back to you.',
       ratingChip: '5.0 on Google · 30 reviews',
       mobileJump: 'Choose a service ↓',
+      highlights: [
+        { id: 'water', top: '100%', bottom: 'Clean Water' },
+        { id: 'hygienic', top: 'Safe &', bottom: 'Hygienic' },
+        { id: 'ontime', top: 'On-Time', bottom: 'Service' },
+        { id: 'support', top: 'Professional', bottom: 'Support' },
+      ],
       tiles: [
         {
           id: 'tank-cleaning',
@@ -632,16 +659,35 @@ export const COPY: Record<Locale, SiteCopy> = {
     header: {
       callNow: 'ابھی کال کریں',
       callShort: 'کال',
+      nav: [
+        { label: 'ہوم', href: '#top' },
+        { label: 'ہمارے بارے میں', href: '#from-tank-to-tap' },
+        { label: 'خدمات', href: '#quick-request' },
+        { label: 'ہم ہی کیوں', href: '#proof' },
+        { label: 'رابطہ', href: '#contact' },
+      ],
     },
     hero: {
+      badge: 'محفوظ • صاف ستھرا • پروفیشنل',
       eyebrow: 'لاہور · 24 گھنٹے کھلا',
-      h1Lines: ['لاہور میں واٹر ٹینک کلیننگ', 'اور پلمبر کی خدمات'],
-      sub: 'پلاسٹک، سیمنٹ اور انڈر گراؤنڈ ٹینک کی صفائی کے ساتھ ٹونٹی، شاور، کموڈ، فلش ٹینک اور گیزر کی انسٹالیشن۔ واٹس ایپ پر بکنگ کروائیں۔',
+      h1LinePrimary: 'لاہور ٹینک',
+      h1LineAccent: 'کلینر',
+      h1Lines: ['لاہور ٹینک', 'کلینر'],
+      subheading: 'صاف پانی۔ صحت مند زندگی۔',
+      sub: 'آپ کے گھر، دفتر اور کاروبار کے لیے لاہور میں پروفیشنل واٹر ٹینک کلیننگ کی خدمات۔',
+      primaryCta: 'بکنگ کروائیں',
+      secondaryCta: 'ہماری خدمات',
       whatsappBtn: 'واٹس ایپ کریں',
       callBtn: 'کال 4666783 337 92+',
       stepsLine: '1 سروس منتخب کریں · 2 واٹس ایپ پر تفصیل بھیجیں · 3 ہم آپ سے رابطہ کریں گے۔',
       ratingChip: 'گوگل پر 5.0 · 30 ریویوز',
       mobileJump: 'سروس منتخب کریں ↓',
+      highlights: [
+        { id: 'water', top: '100%', bottom: 'صاف پانی' },
+        { id: 'hygienic', top: 'محفوظ اور', bottom: 'صاف ستھرا' },
+        { id: 'ontime', top: 'بروقت', bottom: 'سروس' },
+        { id: 'support', top: 'پروفیشنل', bottom: 'معاونت' },
+      ],
       tiles: [
         {
           id: 'tank-cleaning',

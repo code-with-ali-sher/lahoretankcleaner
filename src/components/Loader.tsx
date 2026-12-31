@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { type SiteCopy } from '../data/site';
+import { BUSINESS, type SiteCopy } from '../data/site';
 import { readSessionFlag, writeSessionFlag } from '../lib/tracking';
 
 const LOADER_SESSION_KEY = 'ltc_loader_seen_v1';
@@ -50,77 +50,46 @@ export function Loader({ copy, heroLoaded }: LoaderProps) {
           exit={{ opacity: 0, transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] } }}
           className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-night text-white"
         >
-          <svg
-            viewBox="0 0 120 120"
-            className="h-28 w-28"
-            fill="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <clipPath id="loader-tank-clip">
-                <rect x="26" y="42" width="68" height="58" rx="6" />
-              </clipPath>
-            </defs>
-
-            {/* Falling single blue drop */}
-            <motion.path
-              d="M60 10C60 10 54 18 54 22a6 6 0 0 0 12 0c0-4-6-12-6-12Z"
-              fill="#1E88E5"
-              initial={{ y: -8, opacity: 1 }}
-              animate={{ y: [0, 34, 42], opacity: [1, 1, 0] }}
-              transition={{ duration: 0.55, ease: [0.4, 0, 0.9, 0.6] }}
-            />
-
-            {/* Rising water inside tank */}
-            <g clipPath="url(#loader-tank-clip)">
-              <motion.rect
-                x="24"
-                y="42"
-                width="72"
-                height="62"
-                fill="#1E88E5"
-                initial={{ y: 58 }}
-                animate={{ y: 4 }}
-                transition={{ delay: 0.32, duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+          <div className="relative flex h-32 w-32 items-center justify-center">
+            {/* Subtle blue progress ring */}
+            <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full -rotate-90" fill="none" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" stroke="rgba(255,255,255,0.14)" strokeWidth="2.5" />
+              <motion.circle
+                cx="60"
+                cy="60"
+                r="56"
+                stroke="#0091FF"
+                strokeWidth="3"
+                strokeLinecap="round"
+                pathLength={100}
+                strokeDasharray="100"
+                initial={{ strokeDashoffset: 100 }}
+                animate={{ strokeDashoffset: 0 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               />
-            </g>
+            </svg>
 
-            {/* Rooftop tank outline */}
-            <rect
-              x="26"
-              y="42"
-              width="68"
-              height="58"
-              rx="6"
-              stroke="rgba(255,255,255,0.85)"
-              strokeWidth="2.2"
-            />
-            <rect
-              x="44"
-              y="34"
-              width="32"
-              height="8"
-              rx="2"
-              stroke="rgba(255,255,255,0.85)"
-              strokeWidth="2"
-            />
-            <path
-              d="M32 60h56M32 78h56"
-              stroke="rgba(255,255,255,0.22)"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M16 100h88"
-              stroke="#A8541F"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          </svg>
+            {/* Official logo undistorted with 25% clear space */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="flex h-24 w-24 items-center justify-center rounded-full bg-white p-4 shadow-lg"
+            >
+              <img
+                src={BUSINESS.logoUrl}
+                alt={copy.brand}
+                width={80}
+                height={80}
+                className="h-full w-full object-contain"
+              />
+            </motion.div>
+          </div>
 
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.38, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ delay: 0.25, duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             className="font-heading mt-5 px-6 text-center text-lg font-semibold tracking-tight text-white"
           >
             {copy.brand}

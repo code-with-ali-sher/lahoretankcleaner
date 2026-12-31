@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronDown, Phone, ArrowUpRight } from 'lucide-react';
 import { AREAS, BUSINESS, type Locale, type SiteCopy } from '../data/site';
-import { BrandMark, WhatsAppIcon } from './Icons';
+import { WhatsAppIcon } from './Icons';
 import { buildWhatsAppUrl, setLangCookie, trackEvent } from '../lib/tracking';
 
 interface AreasFaqContactProps {
@@ -295,11 +295,25 @@ export function AreasFaqContact({ copy, onSwitchLocale }: AreasFaqContactProps) 
         <div className="container-site">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
             <div>
-              <div className="flex items-center gap-2.5">
-                <BrandMark className="h-7 w-7 shrink-0" />
-                <span className="font-heading text-lg font-bold text-white">
-                  {copy.brand}
+              <div className="flex items-center gap-3.5">
+                <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white p-2.5">
+                  <img
+                    src={BUSINESS.logoUrl}
+                    alt={copy.brand}
+                    width={64}
+                    height={64}
+                    className="h-full w-full object-contain"
+                  />
                 </span>
+                <div>
+                  <span className="font-heading block text-lg font-bold text-white">
+                    {copy.brand}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 block h-0.5 w-8 rounded-full bg-[#0091FF]"
+                  />
+                </div>
               </div>
               <p className="mt-3 text-[14px] text-white/70">{copy.footer.listedAs}</p>
               <p className="mt-2 font-mono text-[14px] text-white/90 tabular-nums" dir="ltr">

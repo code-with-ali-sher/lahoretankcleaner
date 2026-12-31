@@ -30,6 +30,7 @@ export function buildJsonLd(locale: Locale, baseUrl: string) {
     alternateName: BUSINESS.nameUr,
     url: canonicalUrl,
     telephone: '+923374666783',
+    logo: `${baseUrl}${BUSINESS.logoUrl}`,
     image: `${baseUrl}${BUSINESS.heroDesktopImg}`,
     sameAs: [BUSINESS.facebookUrl],
     openingHoursSpecification: [
