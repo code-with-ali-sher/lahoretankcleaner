@@ -1,0 +1,6 @@
+{
+  "name": "Lahore Tank Cleaner",
+  "description": "Water tank cleaning and plumbing services in Lahore. Plastic, cement and underground tanks, taps, showers, commodes, flush tanks and geysers. Open 24 hours. Book on WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

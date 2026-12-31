@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0A1A2B;
+  --color-night-soft: #112438;
+  --color-mist: #E9F4FB;
+  --color-cloud: #F5F9FC;
+  --color-ink: #0A1A2B;
+  --color-muted: #52657A;
+  --color-line: #D4E1EC;
+  --color-line-dark: rgba(255, 255, 255, 0.14);
+  --color-water: #1E88E5;
+  --color-water-ink: #1565C0;
+  --color-copper: #A8541F;
+  --color-copper-hover: #8F4517;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EC05B;
+  --color-whatsapp-ink: #062B12;
+
+  --font-display: "Rubik", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-urdu-display: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  --font-urdu-body: "Noto Naskh Arabic", "Noto Nastaliq Urdu", serif;
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: #0A1A2B;
+  color: #0A1A2B;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0A1A2B;
+  overflow-x: clip;
+  min-height: 100svh;
+}
+
+html[lang^="en"] .font-heading {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+html[lang^="en"] .font-body {
+  font-family: var(--font-sans);
+}
+
+html[lang^="ur"] {
+  font-family: var(--font-urdu-body);
+}
+
+html[lang^="ur"] body {
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+html[lang^="ur"] .font-heading {
+  font-family: var(--font-urdu-display);
+  line-height: 2.0 !important;
+  letter-spacing: 0 !important;
+  padding-top: 0.14em;
+  padding-bottom: 0.22em;
+}
+
+html[lang^="ur"] .font-body {
+  font-family: var(--font-urdu-body);
+  line-height: 1.9;
+}
+
+html[lang^="ur"] .urdu-eyebrow {
+  font-family: var(--font-urdu-body);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* Exact Latin typographic scale */
+.type-h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+html[lang^="ur"] .type-h1 {
+  font-size: clamp(1.95rem, 4.4vw, 3.35rem);
+  line-height: 2.05;
+}
+
+.type-h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+html[lang^="ur"] .type-h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  line-height: 2.05;
+}
+
+.type-h3 {
+  font-size: 1.25rem;
+  line-height: 1.28;
+}
+
+html[lang^="ur"] .type-h3 {
+  font-size: 1.75rem;
+  line-height: 2.0;
+}
+
+.type-body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .type-body {
+    font-size: 18px;
+  }
+}
+
+html[lang^="ur"] .type-body {
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.container-site {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .container-site {
+    padding-inline: 24px;
+  }
+}
+
+.section-pad {
+  padding-block: 72px;
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-block: 128px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring for WCAG keyboard navigation */
+:focus-visible {
+  outline: 2px solid #1E88E5;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Water flow dash pulse only when inside reduced-motion-safe scene */
+@keyframes pipeFlowShimmer {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pipe-flow-active {
+  animation: pipeFlowShimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipe-flow-active {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
