@@ -52,7 +52,7 @@ export function Header({ copy, onSwitchLocale }: HeaderProps) {
       <div className="mx-auto max-w-[1260px]">
         {/* Premium floating white rounded navigation bar */}
         <div
-          className={`flex h-16 items-center justify-between gap-3 rounded-full bg-white/95 px-3 pe-2.5 backdrop-blur-md transition-shadow duration-200 sm:h-[74px] sm:px-4 md:gap-5 lg:px-5 ${
+          className={`flex h-14 items-center justify-between gap-2.5 rounded-full bg-white/95 px-2.5 pe-2 backdrop-blur-md transition-shadow duration-200 sm:h-[70px] sm:px-4 md:gap-5 lg:h-[74px] lg:px-5 ${
             scrolled
               ? 'border border-[#D5E6F6] shadow-[0_14px_38px_rgba(0,43,107,0.14)]'
               : 'border border-white/80 shadow-[0_12px_34px_rgba(0,43,107,0.10)]'
@@ -62,10 +62,10 @@ export function Header({ copy, onSwitchLocale }: HeaderProps) {
           <a
             href={copy.locale === 'ur' ? '/ur/' : '/'}
             onClick={(e) => handleNavClick(e, '#top')}
-            className="flex min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap sm:gap-3"
+            className="flex min-w-0 shrink-0 items-center gap-2 whitespace-nowrap sm:gap-3"
             aria-label={copy.brand}
           >
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D9ECFF] bg-white p-1 shadow-[0_4px_14px_rgba(0,119,230,0.12)] sm:h-12 sm:w-12 md:h-[54px] md:w-[54px] md:p-1.5">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D9ECFF] bg-white p-0.5 shadow-[0_4px_14px_rgba(0,119,230,0.12)] sm:h-12 sm:w-12 md:h-[52px] md:w-[52px] md:p-1">
               <img
                 src={BUSINESS.logoUrl}
                 alt={copy.brand}
